@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>امتحان إدارة الإنتاج والعمليات</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="snowflowers"></div>
+
+<div class="shell">
+
+    <div class="top">
+        <span>● منصة المراجعة والاختبارات</span>
+        <span>إدارة الإنتاج والعمليات · الفرقة الثانية</span>
+    </div>
+
+    <!-- الصفحة الرئيسية -->
+    <section id="welcome" class="hero">
+
+        <div class="logo">
+            <span>🎓</span>
+        </div>
+
+        <div class="inst">
+            المعهد العالي للحاسب الآلي وإدارة الأعمال بالزرقا
+        </div>
+
+        <h1>امتحان إدارة الإنتاج والعمليات</h1>
+
+        <p class="sub">
+            اختبار تفاعلي شامل على الأربع Sections
+            مع تصحيح فوري بعد كل إجابة.
+        </p>
+
+        <div class="pills">
+            <span class="pill">100 سؤال موضوعي</span>
+            <span class="pill">40 اختيار من متعدد</span>
+            <span class="pill">60 صح أم خطأ</span>
+        </div>
+
+        <div class="start">
+
+            <label for="student">اسم الطالبة</label>
+
+            <input
+                id="student"
+                type="text"
+                placeholder="اكتبي اسمك هنا"
+                maxlength="60"
+            >
+
+            <button
+                class="btn primary startbtn"
+                onclick="startExam()">
+                ابدئي الامتحان ←
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- صفحة الأسئلة -->
+    <section id="exam" class="panel hidden">
+
+        <div class="meta">
+            <span class="badge" id="sectionBadge"></span>
+            <span class="badge" id="typeBadge"></span>
+            <span class="badge" id="nameBadge"></span>
+        </div>
+
+        <div class="progressmeta">
+            <span id="counter"></span>
+            <span id="percent"></span>
+        </div>
+
+        <div class="progress">
+            <div class="fill" id="fill"></div>
+        </div>
+
+        <div class="qnum" id="qNumber"></div>
+
+        <h2 class="question" id="question"></h2>
+
+        <div class="options" id="options"></div>
+
+        <div id="feedback"></div>
+
+        <div class="nav">
+
+            <button class="btn soft" id="prev" onclick="move(-1)">
+                السابق
+            </button>
+
+            <button
+                class="btn primary"
+                id="confirm"
+                onclick="confirmAnswer()"
+                disabled>
+                تأكيد الإجابة
+            </button>
+
+            <button
+                class="btn dark hidden"
+                id="next"
+                onclick="move(1)">
+                السؤال التالي ←
+            </button>
+
+            <button
+                class="btn dark hidden"
+                id="finish"
+                onclick="showResult()">
+                عرض النتيجة
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- صفحة النتيجة -->
+    <section id="result" class="panel hidden">
+
+        <div class="scorebox">
+
+            <span class="badge">اكتمل الامتحان</span>
+
+            <h1>النتيجة النهائية</h1>
+
+            <div id="studentResult" class="inst"></div>
+
+            <div class="score" id="ring">
+                <strong id="scoreText"></strong>
+            </div>
+
+            <p id="resultMessage"></p>
+
+        </div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <b id="correctCount"></b>
+                <span>إجابات صحيحة</span>
+            </div>
+
+            <div class="stat">
+                <b id="wrongCount"></b>
+                <span>إجابات خاطئة</span>
+            </div>
+
+            <div class="stat">
+                <b id="totalCount"></b>
+                <span>إجمالي الأسئلة</span>
+            </div>
+
+        </div>
+
+        <div class="nav">
+
+            <button class="btn primary" onclick="window.print()">
+                طباعة النتيجة
+            </button>
+
+            <button class="btn soft" onclick="restart()">
+                إعادة الامتحان
+            </button>
+
+        </div>
+
+        <h2>مراجعة الإجابات</h2>
+
+        <div id="review"></div>
+
+    </section>
+
+    <section id="essays" class="panel essay hidden">
+
+        <h2>الأسئلة المقالية</h2>
+
+        <div id="essayList"></div>
+
+    </section>
+
+    <footer>
+        بالتوفيق والنجاح · المعهد العالي للحاسب الآلي وإدارة الأعمال بالزرقا
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
